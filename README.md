@@ -15,4 +15,6 @@ Only material suitable for public distribution belongs here. Personal records, c
 
 ## GitHub Pages catalogue
 
-The reviewed static site is in the root of `main`: `index.html`, `library.css` and `library.js`. It contains 73 catalogue entries, including 70 adapted, copyable templates. Enable GitHub Pages from `main` and `/(root)` to serve it at https://maryannh.github.io/brain/. Only reviewed public assets should be committed here. The private source index and original source records remain in the separate knowledge base.
+The reviewed static site is in the root of `main`: `index.html`, `library.css` and `library.js`. It contains 73 catalogue entries, including 70 copyable prompts and skill invocations. Enable GitHub Pages from `main` and `/(root)` to serve it at https://maryannh.github.io/brain/. Only reviewed public assets should be committed here. The private source index and original source records remain in the separate knowledge base.
+
+Skill prompts identify the actual upstream skill. Five technical prompts include the unchanged licensed definition with attribution and licence; the remaining social-media prompts point to the original guide and ask for its definition if unavailable. Companion files must be retrieved and reviewed separately. No skills are installed by the website.
