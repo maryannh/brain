@@ -373,29 +373,11 @@ body::after {
     opacity: 0.08;
   }
 }
-.ts-title {
-  position: relative;
-  width: fit-content;
-  text-shadow:
-    1px 0 #74dcc8,
-    -1px 0 #da91a1;
+.ts-title .slash {
+  color: #00776e;
 }
-.ts-title::after,
-.ts-title::before {
-  position: absolute;
-  inset: 0;
-  content: attr(data-name);
-  pointer-events: none;
-  background: #f3faf9;
-}
-.ts-title::before {
-  clip-path: inset(34% 0 60%);
-  transform: translateX(0.055em);
-  color: #175952;
-}
-.ts-title::after {
-  clip-path: inset(69% 0 26%);
-  transform: translateX(-0.045em);
+.ts-title .domain {
+  color: #54751f;
 }
 .pages {
   display: flex;

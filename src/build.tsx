@@ -28,8 +28,8 @@ function Filter({ id, label, options, all }) {
 function Masthead({ wisdom = false }) {
   return (
     <header>
-      <div className="ts-title" data-name="slash-help.xyz">
-        slash-help.xyz
+      <div className="ts-title">
+        <span className="slash">slash</span>-help<span className="domain">.xyz</span>
       </div>
       <nav aria-label="Pages" className="pages">
         {[
