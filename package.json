@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Public reference repository for reusable prompts, skills and related reference material, intended for publication through GitHub Pages.",
   "scripts": {
-    "build": "esbuild src/build.tsx --bundle --platform=node --packages=external --outfile=node_modules/.brain.cjs && node node_modules/.brain.cjs && tailwindcss -i src/style.css -o library.css --minify"
+    "build": "esbuild src/build.tsx --bundle --platform=node --packages=external --outfile=node_modules/.brain.cjs && tailwindcss -i src/style.css -o library.css --minify && node node_modules/.brain.cjs"
   },
   "repository": {
     "type": "git",

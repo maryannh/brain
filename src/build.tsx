@@ -98,4 +98,18 @@ const page = source
         </Button>,
       ),
   );
-writeFileSync("index.html", page);
+// GitHub Pages caches assets separately from the page.
+import { createHash } from "node:crypto";
+function versioned(file: string) {
+  const hash = createHash("sha256")
+    .update(readFileSync(file))
+    .digest("hex")
+    .slice(0, 12);
+  return file + "?v=" + hash;
+}
+writeFileSync(
+  "index.html",
+  page
+    .replace('href="library.css"', 'href="' + versioned("library.css") + '"')
+    .replace('src="library.js"', 'src="' + versioned("library.js") + '"'),
+);
