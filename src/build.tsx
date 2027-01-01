@@ -33,46 +33,48 @@ const top = html(
         {count} entries from {collections} collections
       </p>
     </header>
-    <section
-      aria-label="Filter library"
-      className="mt-6 mb-3 grid grid-cols-[1.4fr_1fr] gap-3 min-[761px]:grid-cols-[2fr_1fr_.74fr] min-[761px]:mt-8"
-    >
-      <div className="col-span-full min-[761px]:col-span-1">
-        <label htmlFor="search">Search</label>
-        <div className="relative">
-          <Search
-            className="absolute left-3 top-3.5 size-5"
-            aria-hidden="true"
-          />
-          <Input
-            id="search"
-            className="h-12 bg-white pl-11 md:text-base"
-            type="search"
-            placeholder="Try layout or SEO…"
-            autoComplete="off"
-          />
+    <div className="filter-block mt-6 rounded-xl px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-3">
+      <section
+        aria-label="Filter library"
+        className="mb-2 grid grid-cols-[1.4fr_1fr] gap-3 min-[761px]:grid-cols-[2fr_1fr_.74fr]"
+      >
+        <div className="col-span-full min-[761px]:col-span-1">
+          <label htmlFor="search">Search</label>
+          <div className="relative">
+            <Search
+              className="absolute left-3 top-3.5 size-5"
+              aria-hidden="true"
+            />
+            <Input
+              id="search"
+              className="h-12 bg-white pl-11 md:text-base"
+              type="search"
+              placeholder="Try layout or SEO…"
+              autoComplete="off"
+            />
+          </div>
         </div>
+        <Filter
+          id="category"
+          label="Category"
+          all="All categories"
+          options={categories}
+        />
+        <Filter
+          id="kind"
+          label="Type"
+          all="All types"
+          options={["Prompt", "Skill"]}
+        />
+      </section>
+      <div className="flex flex-wrap min-h-10 items-center justify-between">
+        <p id="results" className="meta" role="status">
+          {count} entries
+        </p>
+        <Button hidden id="reset" variant="link">
+          Clear filters
+        </Button>
       </div>
-      <Filter
-        id="category"
-        label="Category"
-        all="All categories"
-        options={categories}
-      />
-      <Filter
-        id="kind"
-        label="Type"
-        all="All types"
-        options={["Prompt", "Skill"]}
-      />
-    </section>
-    <div className="flex min-h-10 items-center justify-between">
-      <p id="results" className="meta" role="status">
-        {count} entries
-      </p>
-      <Button hidden id="reset" variant="link">
-        Clear filters
-      </Button>
     </div>
   </>,
 );

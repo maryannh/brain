@@ -28,10 +28,11 @@ a {
 }
 body {
   margin: 0;
-  background: #cce7e3;
+  background: #f3faf9;
   color: #17352e;
   font:
-    16px/1.5 "Roboto Mono", monospace;
+    16px/1.5 "Roboto Mono",
+    monospace;
 }
 main {
   max-width: 1160px;
@@ -40,7 +41,8 @@ main {
   overflow-wrap: anywhere;
 }
 h1.ts-title {
-  font-size: clamp(27px, 8.8vw, 62px); font-weight: 630;
+  font-size: clamp(27px, 8.8vw, 62px);
+  font-weight: 630;
   line-height: 1.12;
   margin: 0;
 }
@@ -109,7 +111,9 @@ h3 {
 }
 .toggle:before {
   content: "+";
-  font: 24px/1 "Roboto Mono", monospace;
+  font:
+    24px/1 "Roboto Mono",
+    monospace;
   color: #194738;
 }
 .toggle[aria-expanded="true"]:before {
@@ -136,7 +140,9 @@ pre,
 code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font: 14px/1.65 "Roboto Mono", monospace;
+  font:
+    14px/1.65 "Roboto Mono",
+    monospace;
 }
 pre {
   background: #eef7f5;
@@ -198,10 +204,34 @@ h2,
   color: #006353;
 }
 @media (max-width: 420px) {
-  section[aria-label="Filter library"] { grid-template-columns: 1fr }
-  #search { font-size: 16px }
+  section[aria-label="Filter library"] {
+    grid-template-columns: 1fr;
+  }
+  #search {
+    font-size: 16px;
+  }
 }
-@media (min-width:761px) and (max-width:1000px) {
-  section[aria-label="Filter library"] {grid-template-columns:1.4fr 1fr}
-  section[aria-label="Filter library"] > div:first-child {grid-column:1/-1}
+@media (min-width: 761px) and (max-width: 1000px) {
+  section[aria-label="Filter library"] {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  section[aria-label="Filter library"] > div:first-child {
+    grid-column: 1/-1;
+  }
+}
+
+.filter-block {
+  background-color: #cce7e3;
+  background-image: radial-gradient(
+    circle,
+    rgb(41 111 100 / 20%) 0.8px,
+    transparent 1px
+  );
+  background-size: 6px 6px;
+  border: 1px solid #a4cec7;
+}
+@media (min-width: 421px) and (max-width: 485px) {
+  section[aria-label="Filter library"] {
+    grid-template-columns: 1fr;
+  }
 }
