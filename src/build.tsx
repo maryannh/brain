@@ -96,7 +96,10 @@ const top = html(
 const page = source
   .replace(
     '<link rel="stylesheet"',
-    '<link rel="stylesheet" href="font.css"><link rel="stylesheet"',
+    `<link rel="icon" type="image/png" sizes="32x32" href="${versioned("favicon.png")}">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="${versioned("favicon.svg")}">
+    <link rel="apple-touch-icon" href="${versioned("apple-touch-icon.png")}">
+    <link rel="stylesheet" href="font.css"><link rel="stylesheet"`,
   )
   .replace(/<header>[\s\S]*?<noscript>/, () => top + "<noscript>")
   .replace(
