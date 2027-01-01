@@ -37,7 +37,7 @@ function Masthead({ wisdom = false }) {
           ["Wisdom", "wisdom.html"],
         ].map(([name, url], i) =>
           i === Number(wisdom) ? (
-            <h1 key={name}>{name}</h1>
+            <h1 key={name} aria-current="page">{name}</h1>
           ) : (
             <a key={name} href={url}>
               {name}
