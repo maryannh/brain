@@ -339,12 +339,16 @@ h2,
   color: #476559;
 }
 
-@media(max-width: 900px) {
+@media (max-width: 900px) {
   .filter-block {
-    background-image: linear-gradient(90deg,#cce7e3ed, #cce7e3ad 60%, #cce7e323), url("./halftone.svg");
+    background-image:
+      linear-gradient(90deg, #cce7e3ed, #cce7e3ad 60%, #cce7e323),
+      url("./halftone.svg");
   }
 }
-#reset { background-color: #cce7e3; }
+#reset {
+  background-color: #cce7e3;
+}
 
 /* Mirror the filter artwork into the margins, fading towards the reading area. */
 body::before,
@@ -364,5 +368,107 @@ body::after {
   transform: rotate(180deg);
 }
 @media (max-width: 760px) {
-  body::before, body::after { opacity: 0.08; }
+  body::before,
+  body::after {
+    opacity: 0.08;
+  }
+}
+.ts-title {
+  position: relative;
+  width: fit-content;
+  text-shadow:
+    1px 0 #74dcc8,
+    -1px 0 #da91a1;
+}
+.ts-title::after,
+.ts-title::before {
+  position: absolute;
+  inset: 0;
+  content: attr(data-name);
+  pointer-events: none;
+  background: #f3faf9;
+}
+.ts-title::before {
+  clip-path: inset(34% 0 60%);
+  transform: translateX(0.055em);
+  color: #175952;
+}
+.ts-title::after {
+  clip-path: inset(69% 0 26%);
+  transform: translateX(-0.045em);
+}
+.pages {
+  display: flex;
+  align-items: baseline;
+  gap: 6px 22px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  font-weight: 560;
+}
+.pages h1 {
+  font-size: 20px;
+  box-shadow: inset 0 -8px var(--color-butter);
+}
+.pages p {
+  margin-left: auto;
+  font-weight: 400;
+}
+.daily-intro {
+  margin-top: 24px;
+  padding: 20px 4%;
+  font-size: 14px;
+}
+.daily-intro p {
+  font-size: clamp(20px, 3vw, 30px);
+  font-weight: 600;
+  margin: 4px 0 0;
+  max-width: 19ch;
+}
+#daily {
+  margin-top: 18px;
+  background: white;
+}
+#daily article {
+  padding: 24px 4%;
+  border-bottom: 1px solid #cce7e3;
+  display: grid;
+  grid-template-columns: 16ch 1fr;
+}
+#daily strong {
+  color: #006353;
+  font-size: 14px;
+  grid-row: 1/4;
+  padding-top: 4px;
+}
+#daily h2 {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: none;
+  font-size: 20px;
+}
+#daily p {
+  max-width: 68ch;
+  line-height: 1.65;
+}
+#daily a,
+#daily span {
+  font-size: 13px;
+  color: #34534a;
+  justify-self: start;
+}
+@media (max-width: 700px) {
+  #daily article {
+    display: block;
+  }
+  .pages p {
+    width: 100%;
+    margin: 0;
+  }
+  .pages {
+    column-gap: 14px;
+  }
+  .pages h1 {
+    font-size: 17px;
+  }
 }

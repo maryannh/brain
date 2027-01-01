@@ -25,14 +25,37 @@ function Filter({ id, label, options, all }) {
     </div>
   );
 }
+function Masthead({ wisdom = false }) {
+  return (
+    <header>
+      <div className="ts-title" data-name="slash-help.xyz">
+        slash-help.xyz
+      </div>
+      <nav aria-label="Pages" className="pages">
+        {[
+          ["Prompts & Skills", "./"],
+          ["Wisdom", "wisdom.html"],
+        ].map(([name, url], i) =>
+          i === Number(wisdom) ? (
+            <h1 key={name}>{name}</h1>
+          ) : (
+            <a key={name} href={url}>
+              {name}
+            </a>
+          ),
+        )}
+        {!wisdom && (
+          <p className="meta">
+            {count} entries from {collections} collections
+          </p>
+        )}
+      </nav>
+    </header>
+  );
+}
 const top = html(
   <>
-    <header className="flex flex-wrap items-baseline justify-between gap-x-6">
-      <div><div className="ts-title">slash-help.xyz</div><h1 className="mt-2 text-xl font-semibold">Prompts &amp; Skills</h1></div>
-      <p className="meta">
-        {count} entries from {collections} collections
-      </p>
-    </header>
+    <Masthead />
     <div className="filter-block mt-6 rounded-xl px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-3">
       <nav aria-label="Library views" className="views">
         <a href="#all">All resources</a>
@@ -134,4 +157,34 @@ writeFileSync(
     )
     .replace('href="library.css"', 'href="' + versioned("library.css") + '"')
     .replace('src="library.js"', 'src="' + versioned("library.js") + '"'),
+);
+
+const head = page
+  .slice(0, page.indexOf("<header"))
+  .replace(/<title>.*?<\/title>/, "<title>Wisdom | slash-help.xyz</title>")
+  .replace(
+    /<meta name="description"[^>]*>/,
+    '<meta name="description" content="Five daily actions for AI, tech, business and productivity.">',
+  )
+  .replace('href="library.css"', 'href="' + versioned("library.css") + '"');
+writeFileSync(
+  "wisdom.html",
+  head +
+    html(
+      <>
+        <Masthead wisdom />
+        <div className="filter-block daily-intro">
+          <time />
+          <p>Five things to try today</p>
+        </div>
+        <section id="daily" aria-label="Today’s actions">
+          <noscript>Enable JavaScript to see today’s selection.</noscript>
+        </section>
+        <footer>
+          Updated daily at midnight, London time.
+          <p>© 2027 Cowslip Solutions Ltd</p>
+        </footer>
+      </>,
+    ) +
+    `</main><script src="${versioned("wisdom.js")}"></script></body></html>`,
 );

@@ -1,6 +1,8 @@
 const paths = new Set([
   "/",
   "/index.html",
+  "/wisdom.html",
+  "/wisdom.js",
   "/font.css",
   "/RobotoMono.ttf",
   "/library.css",
