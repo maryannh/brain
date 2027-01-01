@@ -1,0 +1,99 @@
+import React from "react";
+import { readFileSync, writeFileSync } from "node:fs";
+import { renderToStaticMarkup as html } from "react-dom/server";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import { NativeSelect, NativeSelectOption } from "./ui/native-select";
+import { Search } from "lucide-react";
+const source = readFileSync("src/catalogue.html", "utf8");
+const categories = Array.from(
+  source.matchAll(/data-category="([^"]+)"/g),
+  (m) => m[1],
+);
+const count = source.match(/class="entry"/g).length;
+const collections = source.match(/(\d+) source collections/)[1];
+function Filter({ id, label, options, all }) {
+  return (
+    <div>
+      <label htmlFor={id}>{label}</label>
+      <NativeSelect id={id} className="h-12 bg-white text-base">
+        <NativeSelectOption value="">{all}</NativeSelectOption>
+        {options.map((x) => (
+          <NativeSelectOption key={x}>{x}</NativeSelectOption>
+        ))}
+      </NativeSelect>
+    </div>
+  );
+}
+const top = html(
+  <>
+    <header className="flex flex-wrap items-baseline justify-between gap-x-6">
+      <h1 className="ts-title">Prompts &amp; skills</h1>
+      <p className="meta">
+        {count} entries from {collections} collections
+      </p>
+    </header>
+    <section
+      aria-label="Filter library"
+      className="mt-6 mb-3 grid grid-cols-[1.4fr_1fr] gap-3 min-[761px]:grid-cols-[2fr_1fr_.74fr] min-[761px]:mt-8"
+    >
+      <div className="col-span-full min-[761px]:col-span-1">
+        <label htmlFor="search">Search</label>
+        <div className="relative">
+          <Search
+            className="absolute left-3 top-3.5 size-5"
+            aria-hidden="true"
+          />
+          <Input
+            id="search"
+            className="h-12 bg-white pl-11 md:text-base"
+            type="search"
+            placeholder="Try layout or SEO…"
+            autoComplete="off"
+          />
+        </div>
+      </div>
+      <Filter
+        id="category"
+        label="Category"
+        all="All categories"
+        options={categories}
+      />
+      <Filter
+        id="kind"
+        label="Type"
+        all="All types"
+        options={["Prompt", "Skill"]}
+      />
+    </section>
+    <div className="flex min-h-10 items-center justify-between">
+      <p id="results" className="meta" role="status">
+        {count} entries
+      </p>
+      <Button hidden id="reset" variant="link">
+        Clear filters
+      </Button>
+    </div>
+  </>,
+);
+const page = source
+  .replace(
+    '<link rel="stylesheet"',
+    '<link rel="stylesheet" href="font.css"><link rel="stylesheet"',
+  )
+  .replace(/<header>[\s\S]*?<noscript>/, () => top + "<noscript>")
+  .replace(
+    /<button type="button" class="(copy(?:-install)?)">([^<]+)<\/button>/g,
+    (_, kind, label) =>
+      html(
+        <Button
+          type="button"
+          className={
+            kind + " min-h-11 bg-butter px-3 text-foreground hover:bg-leaf"
+          }
+        >
+          {label}
+        </Button>,
+      ),
+  );
+writeFileSync("index.html", page);
