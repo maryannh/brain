@@ -22,3 +22,7 @@ Skill prompts identify the actual upstream skill. Twelve technical skill entries
 ## Building the library
 
 Edit public entries in `src/catalogue.html`. Run `npm ci` and `npm run build`, then commit the generated `index.html` and `library.css` alongside the source. The build renders shadcn/ui New York components from `src/ui` to static HTML and compiles Tailwind CSS. The browser uses locally hosted Roboto Mono and enhances the static filters with bundled React and shadcn/ui Select. Stars are saved to local storage by entry title. Keep titles unique and stable.
+
+## Custom domain
+
+https://slash-help.xyz/ serves the public library from GitHub Pages through the slash-help-prompt-library Worker. Normal content updates only require a Pages publish. Add any new public asset paths to the allowlist in src/domain.mjs and run `npx wrangler deploy` when changing the Worker. Removing this Worker's apex route restores the previous site's underlying custom domain.
