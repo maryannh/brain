@@ -28,7 +28,7 @@ function Filter({ id, label, options, all }) {
 const top = html(
   <>
     <header className="flex flex-wrap items-baseline justify-between gap-x-6">
-      <h1 className="ts-title">slash-help.xyz</h1>
+      <div><div className="ts-title">slash-help.xyz</div><h1 className="mt-2 text-xl font-semibold">Prompts &amp; Skills</h1></div>
       <p className="meta">
         {count} entries from {collections} collections
       </p>

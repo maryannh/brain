@@ -40,7 +40,7 @@ main {
   padding: clamp(20px, 5vw, 72px) 4%;
   overflow-wrap: anywhere;
 }
-h1.ts-title {
+.ts-title {
   font-size: clamp(27px, 8.8vw, 62px);
   font-weight: 630;
   line-height: 1.12;
@@ -186,7 +186,7 @@ footer {
   }
 }
 
-h1.ts-title,
+.ts-title,
 .type {
   color: #17352e;
 }
