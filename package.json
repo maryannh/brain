@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Public reference repository for reusable prompts, skills and related reference material, intended for publication through GitHub Pages.",
   "scripts": {
-    "build": "esbuild src/build.tsx --bundle --platform=node --packages=external --outfile=node_modules/.brain.cjs && tailwindcss -i src/style.css -o library.css --minify && node node_modules/.brain.cjs"
+    "build": "esbuild src/filters.tsx --bundle --minify --outfile=filters.js && esbuild src/build.tsx --bundle --platform=node --packages=external --outfile=node_modules/.brain.cjs && tailwindcss -i src/style.css -o library.css --minify && node node_modules/.brain.cjs"
   },
   "repository": {
     "type": "git",
@@ -17,6 +17,7 @@
   },
   "homepage": "https://github.com/maryannh/brain#readme",
   "dependencies": {
+    "@radix-ui/react-select": "^2.5.3",
     "@radix-ui/react-slot": "^1.5.6",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

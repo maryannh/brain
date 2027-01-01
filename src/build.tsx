@@ -4,7 +4,7 @@ import { renderToStaticMarkup as html } from "react-dom/server";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { NativeSelect, NativeSelectOption } from "./ui/native-select";
-import { Search } from "lucide-react";
+import { Search, Star } from "lucide-react";
 const source = readFileSync("src/catalogue.html", "utf8");
 const categories = Array.from(
   source.matchAll(/data-category="([^"]+)"/g),
@@ -34,6 +34,21 @@ const top = html(
       </p>
     </header>
     <div className="filter-block mt-6 rounded-xl px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-3">
+      <nav aria-label="Library views" className="views">
+        <a href="#all">All resources</a>
+        <a href="#starred">
+          <Star aria-hidden="true" size={17} /> Starred{" "}
+          <span id="saved-count">0</span>
+        </a>
+      </nav>
+      <template id="star-template">
+        <Button variant="ghost" size="icon" className="star">
+          <Star aria-hidden="true" />
+        </Button>
+      </template>
+      <p hidden id="storage-warning" role="status">
+        Storage unavailable. Changes to stars will only last until you reload.
+      </p>
       <section
         aria-label="Filter library"
         className="mb-2 grid grid-cols-[1.4fr_1fr] gap-3 min-[761px]:grid-cols-[2fr_1fr_.74fr]"
@@ -110,6 +125,10 @@ function versioned(file: string) {
 writeFileSync(
   "index.html",
   page
+    .replace(
+      "</body>",
+      `<script defer src="${versioned("filters.js")}"></script></body>`,
+    )
     .replace('href="library.css"', 'href="' + versioned("library.css") + '"')
     .replace('src="library.js"', 'src="' + versioned("library.js") + '"'),
 );

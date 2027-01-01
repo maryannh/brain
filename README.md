@@ -21,4 +21,4 @@ Skill prompts identify the actual upstream skill. Twelve technical skill entries
 
 ## Building the library
 
-Edit public entries in `src/catalogue.html`. Run `npm ci` and `npm run build`, then commit the generated `index.html` and `library.css` alongside the source. The build renders shadcn/ui New York components from `src/ui` to static HTML and compiles Tailwind CSS. The browser uses vanilla JavaScript and locally hosted Roboto Mono.
+Edit public entries in `src/catalogue.html`. Run `npm ci` and `npm run build`, then commit the generated `index.html` and `library.css` alongside the source. The build renders shadcn/ui New York components from `src/ui` to static HTML and compiles Tailwind CSS. The browser uses locally hosted Roboto Mono and enhances the static filters with bundled React and shadcn/ui Select. Stars are saved to local storage by entry title. Keep titles unique and stable.

@@ -1,3 +1,14 @@
+const saved = new Set();
+const storageKey = "brain:starred:v1";
+const warning = document.querySelector("#storage-warning");
+const starredView = () => location.hash === "#starred";
+try {
+  const items = JSON.parse(localStorage.getItem(storageKey) || "[]");
+  for (const item of items) saved.add(item);
+} catch {
+  warning.hidden = false;
+}
+
 for (const [i, entry] of document.querySelectorAll(".entry").entries()) {
   const row = entry.querySelector(".entry-top"),
     heading = entry.querySelector("h3"),
@@ -16,6 +27,38 @@ for (const [i, entry] of document.querySelectorAll(".entry").entries()) {
     copy.setAttribute("aria-label", "Copy " + heading.textContent);
     copy.textContent = "Copy";
   }
+  const key = heading.textContent.trim();
+  const star = document
+    .querySelector("#star-template")
+    .content.firstElementChild.cloneNode(true);
+  star.setAttribute("aria-label", "Star " + key);
+  function updateStar() {
+    star.setAttribute("aria-pressed", String(saved.has(key)));
+    star.title = saved.has(key) ? "Remove star" : "Add star";
+  }
+  updateStar();
+  row.insertBefore(star, copy);
+  star.onclick = () => {
+    const visibleStars = starredView()
+      ? [...document.querySelectorAll(".entry:not([hidden]) .star")]
+      : [];
+    const index = visibleStars.indexOf(star);
+    if (saved.has(key)) saved.delete(key);
+    else saved.add(key);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...saved]));
+    } catch {
+      warning.hidden = false;
+    }
+    updateStar();
+    filter();
+    if (entry.hidden)
+      (
+        visibleStars[index + 1] ||
+        visibleStars[index - 1] ||
+        document.querySelector('.views a[href="#starred"]')
+      ).focus();
+  };
   toggle.append(type, heading.textContent);
   heading.replaceChildren(toggle);
   row.className = "row";
@@ -35,7 +78,7 @@ for (const [i, entry] of document.querySelectorAll(".entry").entries()) {
     }
   });
 }
-("use strict");
+
 const search = document.querySelector("#search"),
   category = document.querySelector("#category"),
   kind = document.querySelector("#kind"),
@@ -43,11 +86,20 @@ const search = document.querySelector("#search"),
 const sections = [...document.querySelectorAll(".category")];
 function filter() {
   const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const onlyStars = starredView();
+  const total = document.querySelectorAll('.star[aria-pressed="true"]').length;
+  document.querySelector("#saved-count").textContent = total;
+  for (const link of document.querySelectorAll(".views a"))
+    link.setAttribute(
+      "aria-current",
+      link.hash === (onlyStars ? "#starred" : "#all") ? "page" : "false",
+    );
   let count = 0;
   for (const section of sections) {
     let visible = 0;
     for (const entry of section.querySelectorAll(".entry")) {
       const match =
+        (!onlyStars || entry.querySelector('.star[aria-pressed="true"]')) &&
         (!category.value || section.dataset.category === category.value) &&
         (!kind.value || entry.dataset.kind === kind.value) &&
         terms.every((t) => entry.textContent.toLowerCase().includes(t));
@@ -68,8 +120,12 @@ function filter() {
   }
   result.textContent =
     "Showing " + count + (count === 1 ? " entry" : " entries");
-  if (!count) result.textContent += " — try a different search or filter.";
+  if (onlyStars && !total)
+    result.textContent =
+      "No stars yet. Choose All resources and tap a star to save an entry.";
+  else if (!count) result.textContent += " — try a different search or filter.";
 }
+window.addEventListener("hashchange", filter);
 search.addEventListener("input", filter);
 category.addEventListener("change", filter);
 kind.addEventListener("change", filter);
@@ -106,6 +162,7 @@ filter();
 
 document.querySelector("#reset").onclick = () => {
   search.value = category.value = kind.value = "";
-  filter();
+  for (const field of [category, kind])
+    field.dispatchEvent(new Event("change"));
   search.focus();
 };
