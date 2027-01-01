@@ -333,3 +333,10 @@ h2,
   outline: 2px solid #125643;
   outline-offset: -2px;
 }
+.toggle .byline {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #476559;
+}

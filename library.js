@@ -59,7 +59,16 @@ for (const [i, entry] of document.querySelectorAll(".entry").entries()) {
         document.querySelector('.views a[href="#starred"]')
       ).focus();
   };
-  toggle.append(type, heading.textContent);
+  const title = document.createElement("span");
+  title.textContent = heading.textContent;
+  const author = authorFromCredit(entry.querySelector(".credit")?.textContent);
+  if (author) {
+    const byline = document.createElement("span");
+    byline.className = "byline";
+    byline.textContent = author;
+    title.append(byline);
+  }
+  toggle.append(type, title);
   heading.replaceChildren(toggle);
   row.className = "row";
   row.prepend(heading);
@@ -166,3 +175,21 @@ document.querySelector("#reset").onclick = () => {
     field.dispatchEvent(new Event("change"));
   search.focus();
 };
+
+// Keep source notes, curators and licensing details in the expanded credit.
+function authorFromCredit(credit) {
+  if (
+    !credit ||
+    /^(Supplied |Source:|Inspired by |Reddit ·)|original author unknown|· original publisher|· official directory/.test(
+      credit,
+    )
+  )
+    return "";
+  if (credit.includes("illustrated explanation"))
+    return "Concept by @poteto · Illustrated by @Voxyz_ai";
+  if (credit.includes("original illustrated concept"))
+    return "Concept by @alex_prompter";
+  if (credit.includes("Taste Skill contributors"))
+    return "Leonxlnx & Taste Skill contributors";
+  return credit.split(" · ")[0].trim();
+}
