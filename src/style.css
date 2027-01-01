@@ -222,12 +222,10 @@ h2,
 
 .filter-block {
   background-color: #cce7e3;
-  background-image: radial-gradient(
-    circle,
-    rgb(41 111 100 / 20%) 0.8px,
-    transparent 1px
-  );
-  background-size: 6px 6px;
+  background-image: url("./halftone.svg");
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
   border: 1px solid #a4cec7;
 }
 @media (min-width: 421px) and (max-width: 485px) {
@@ -340,3 +338,10 @@ h2,
   font-weight: 400;
   color: #476559;
 }
+
+@media(max-width: 900px) {
+  .filter-block {
+    background-image: linear-gradient(90deg,#cce7e3ed, #cce7e3ad 60%, #cce7e323), url("./halftone.svg");
+  }
+}
+#reset { background-color: #cce7e3; }
